@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halfway — Two Strips, One Memory</title>
+    <meta name="description" content="A minimalist long-distance photo strip space for two partners." />
+    <meta property="og:title" content="Halfway — Two Strips, One Memory" />
+    <meta property="og:description" content="A minimalist long-distance photo strip space for two partners." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..500;1,9..144,400&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <!-- Initial Loading State -->
+    <div id="loading-screen" class="loading-screen">
+      <p class="muted-small">Loading private space...</p>
+    </div>
+
+    <!-- Ultra-Simplified Login Screen -->
+    <div id="auth-screen" class="auth-screen hidden">
+      <div class="auth-box">
+        <div class="auth-header">
+          <h1 class="brand-cursive auth-title">Halfway</h1>
+          <p class="auth-subtitle">Two photo strips, side by side.</p>
+        </div>
+
+        <form id="auth-form" class="stack-md">
+          <input
+            id="auth-name"
+            type="text"
+            required
+            autocomplete="name"
+            aria-label="Your name"
+            placeholder="Your name"
+            class="field"
+          />
+          <input
+            id="auth-secret"
+            type="password"
+            required
+            minlength="3"
+            autocomplete="current-password"
+            aria-label="Shared secret word"
+            placeholder="Shared secret word"
+            class="field"
+          />
+          <p id="auth-error" class="alert-box hidden" role="alert"></p>
+          <button id="auth-submit" type="submit" class="btn btn-primary btn-block">
+            Enter
+          </button>
+          <p class="helper-note">
+            Use the same secret word as your partner to enter your shared space.
+          </p>
+        </form>
+
+        <div class="demo-divider">
+          <p class="muted-tiny">Preview sample space</p>
+          <div class="demo-buttons">
+            <button id="demo-maya-btn" type="button" class="btn btn-outline btn-block">
+              Maya
+            </button>
+            <button id="demo-leo-btn" type="button" class="btn btn-outline btn-block">
+              Leo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Single-Page App Shell -->
+    <div id="app-shell" class="app-shell hidden">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <button id="brand-btn" type="button" class="brand-btn brand-cursive">
+            Halfway
+          </button>
+
+          <nav class="nav-links" aria-label="Primary">
+            <button type="button" data-nav="home" class="nav-link active">Home</button>
+            <button type="button" data-nav="gallery" class="nav-link">Our Gallery</button>
+            <button type="button" data-nav="space" class="nav-link" id="nav-space-desktop">
+              Our Space
+            </button>
+            <button type="button" id="logout-desktop-btn" class="nav-link">Sign Out</button>
+          </nav>
+
+          <div class="topbar-action">
+            <button id="take-cta-btn" type="button" class="btn btn-primary">
+              Take Photos
+            </button>
+          </div>
+        </div>
+
+        <nav class="mobile-nav" aria-label="Mobile Navigation">
+          <button type="button" data-nav="home" class="mobile-nav-link active">Home</button>
+          <button type="button" data-nav="gallery" class="mobile-nav-link">Our Gallery</button>
+          <button type="button" data-nav="space" class="mobile-nav-link" id="nav-space-mobile">
+            Our Space
+          </button>
+          <button type="button" id="logout-mobile-btn" class="mobile-nav-link">Sign Out</button>
+        </nav>
+      </header>
+
+      <main class="main-container">
+        <!-- HOME VIEW -->
+        <section id="view-home" class="page-view"></section>
+
+        <!-- TAKE PHOTO STRIP VIEW -->
+        <section id="view-take" class="page-view hidden"></section>
+
+        <!-- COMPLETE PHOTO STRIP VIEW -->
+        <section id="view-complete" class="page-view hidden"></section>
+
+        <!-- OUR GALLERY VIEW -->
+        <section id="view-gallery" class="page-view hidden"></section>
+
+        <!-- OUR SPACE VIEW -->
+        <section id="view-space" class="page-view hidden"></section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <span class="footer-brand">
+            <span class="brand-cursive footer-cursive">Halfway</span>
+            <span id="footer-title"></span>
+          </span>
+          <span>Two vertical strips, side by side</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Memory Detail Modal -->
+    <div id="memory-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Memory details">
+      <div id="memory-modal-dialog" class="modal-panel modal-wide"></div>
+    </div>
+
+    <!-- Photo Booth Camera Modal -->
+    <div id="camera-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Photo booth camera">
+      <div class="modal-panel modal-camera">
+        <div class="modal-head">
+          <div>
+            <h3 id="camera-modal-title" class="modal-title">Photo Booth</h3>
+            <p id="camera-modal-subtitle" class="muted-small">
+              Takes four separate frames automatically or one by one
+            </p>
+          </div>
+          <button id="camera-close-btn" type="button" class="icon-btn" aria-label="Close camera">
+            &#10005;
+          </button>
+        </div>
+
+        <div class="camera-viewport">
+          <video id="camera-video" playsinline muted class="camera-video mirrored"></video>
+          <p id="camera-error" class="camera-error hidden"></p>
+          <div id="camera-countdown" class="camera-countdown hidden">
+            <span id="camera-countdown-num" class="countdown-num">3</span>
+          </div>
+          <div id="camera-flash" class="camera-flash hidden"></div>
+        </div>
+
+        <div id="camera-preview-row" class="camera-preview-row"></div>
+
+        <div class="camera-controls">
+          <div class="control-group">
+            <button id="camera-mirror-btn" type="button" class="btn btn-outline">Mirror</button>
+            <button id="camera-flip-btn" type="button" class="btn btn-outline">Flip</button>
+          </div>
+          <div class="control-group">
+            <button id="camera-snap-btn" type="button" class="btn btn-outline">Snap</button>
+            <button id="camera-auto-btn" type="button" class="btn btn-primary">Auto 4-Shot</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

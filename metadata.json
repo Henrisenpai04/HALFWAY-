@@ -1,0 +1,6 @@
+{
+  "name": "Halfway",
+  "description": "Two places, one frame — a shared dual-photo studio and moment scrapbook for two people anywhere.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}
